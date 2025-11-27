@@ -1,0 +1,512 @@
+/* Simple Modern Car Dealership Design */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;700&display=swap');
+
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+}
+
+body {
+    background: #f5f7fa;
+    color: #2c3e50;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+.gold_word { 
+    color: #3b82f6;
+    font-weight: 800;
+}
+
+.hide_this { 
+    display: none; 
+    padding: 80px 20px; 
+    animation: slideUp 0.8s ease; 
+}
+
+@keyframes slideUp { 
+    from { 
+        opacity: 0; 
+        transform: translateY(50px); 
+    } 
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    } 
+}
+
+/* Hero Section */
+.main_showcase {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.main_showcase::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="none"/><path d="M0 0L100 100M100 0L0 100" stroke="rgba(255,255,255,0.03)" stroke-width="1"/></svg>');
+    opacity: 0.5;
+}
+
+.intro_box {
+    position: relative;
+    z-index: 10;
+}
+
+.main_title { 
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 5rem; 
+    letter-spacing: 2px; 
+    margin-bottom: 20px;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.small_tag { 
+    font-weight: 400; 
+    letter-spacing: 1px; 
+    color: rgba(255, 255, 255, 0.9); 
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+}
+
+.gold_button {
+    background: #ffffff;
+    color: #1e3a8a;
+    border: none;
+    padding: 16px 40px;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    font-weight: 700;
+    border-radius: 8px;
+}
+
+.gold_button:hover { 
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Collection Section */
+.title_bar { 
+    text-align: center; 
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.5rem; 
+    margin-bottom: 60px; 
+    padding-bottom: 20px;
+    position: relative;
+    color: #1e293b;
+    font-weight: 700;
+}
+
+.title_bar::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: #3b82f6;
+    border-radius: 2px;
+}
+
+.car_tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.car_card {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.car_card:hover { 
+    border-color: #3b82f6;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(59, 130, 246, 0.15);
+}
+
+.car_card_image {
+    position: relative;
+    overflow: hidden;
+    height: 220px;
+    background: #f8fafc;
+}
+
+.car_card_image img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    transition: transform 0.4s ease;
+}
+
+.car_card:hover .car_card_image img { 
+    transform: scale(1.05);
+}
+
+.car_details { 
+    padding: 24px; 
+    text-align: center; 
+}
+
+.car_brand { 
+    color: #3b82f6; 
+    font-size: 0.8rem; 
+    letter-spacing: 2px; 
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.car_model { 
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem; 
+    margin: 8px 0 12px; 
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.car_price { 
+    color: #1e293b; 
+    font-weight: 700; 
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+}
+
+.buy_button {
+    width: 100%;
+    padding: 14px;
+    background: #3b82f6;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+}
+
+.buy_button:hover { 
+    background: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+}
+
+.admin_links { 
+    margin-top: 12px; 
+    font-size: 0.85rem; 
+    color: #64748b; 
+}
+
+.edit_link, .delete_link { 
+    cursor: pointer; 
+    transition: color 0.2s;
+    font-weight: 500;
+}
+
+.edit_link:hover { color: #3b82f6; }
+.delete_link:hover { color: #ef4444; }
+
+/* Client Table */
+.client_table {
+    width: 90%;
+    max-width: 1400px;
+    margin: 40px auto;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    background: #ffffff;
+}
+
+.client_table th {
+    background: #f8fafc;
+    color: #1e293b;
+    border: none;
+    padding: 18px;
+    text-align: left;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.client_table td {
+    background: #ffffff;
+    border: none;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 16px 18px;
+    text-align: left;
+    color: #475569;
+}
+
+.client_table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.client_table tbody tr:hover td {
+    background: #f8fafc;
+}
+
+/* Admin Section */
+.admin_area {
+    margin-top: 100px;
+    padding: 60px 20px;
+    background: #ffffff;
+    text-align: center;
+    border-top: 1px solid #e2e8f0;
+}
+
+.admin_area h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+    color: #1e293b;
+    font-weight: 700;
+}
+
+.admin_group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+    align-items: flex-start;
+}
+
+.control_form, .preview_box {
+    flex: 1;
+    min-width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.control_form input[type="text"], 
+.control_form input[type="number"] {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    color: #1e293b;
+    padding: 14px;
+    width: 100%;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.control_form input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.control_form input::placeholder {
+    color: #94a3b8;
+}
+
+.file_name { 
+    text-align: left; 
+    color: #475569; 
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+input[type="file"] {
+    background: #ffffff;
+    color: #475569;
+    padding: 12px;
+    border: 2px solid #e2e8f0;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+input[type="file"]::file-selector-button {
+    background: #f1f5f9;
+    color: #1e293b;
+    border: 1px solid #e2e8f0;
+    padding: 8px 20px;
+    margin-right: 12px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: #e2e8f0;
+}
+
+#admin-img-preview {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+.preview_box p {
+    text-align: left;
+    color: #475569;
+    font-weight: 600;
+    margin-bottom: -8px;
+}
+
+.button_row { 
+    display: flex; 
+    gap: 12px; 
+    margin-top: 8px; 
+}
+
+.admin_button { 
+    flex: 1; 
+    background: #3b82f6;
+    color: #ffffff; 
+    border: none; 
+    padding: 14px; 
+    cursor: pointer; 
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-size: 0.85rem;
+}
+
+.admin_button:hover { 
+    background: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+}
+
+.admin_button.cancel { 
+    background: #f1f5f9;
+    color: #475569; 
+    border: 1px solid #e2e8f0;
+}
+
+.admin_button.cancel:hover { 
+    background: #e2e8f0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Modal */
+.popup_screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.popup_box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 40px;
+    text-align: center;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.popup_box h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.8rem;
+    margin-bottom: 16px;
+    color: #1e293b;
+    font-weight: 700;
+}
+
+.popup_box p { 
+    color: #475569; 
+    margin: 16px 0 32px;
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+.popup_buttons { 
+    display: flex; 
+    justify-content: center; 
+    gap: 12px; 
+}
+
+.popup_button { 
+    padding: 12px 32px; 
+    border: none; 
+    cursor: pointer; 
+    text-transform: uppercase; 
+    font-weight: 700; 
+    letter-spacing: 1px; 
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    font-size: 0.85rem;
+}
+
+.popup_button.cancel { 
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+}
+
+.popup_button.cancel:hover { 
+    background: #e2e8f0;
+    transform: translateY(-2px);
+}
+
+.popup_button.confirm { 
+    background: #ef4444;
+    color: #ffffff;
+}
+
+.popup_button.confirm:hover { 
+    background: #dc2626;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main_title { font-size: 3rem; }
+    .title_bar { font-size: 2rem; }
+    .car_tiles { grid-template-columns: 1fr; }
+    .admin_group { flex-direction: column; }
+}
